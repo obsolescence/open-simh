@@ -1520,7 +1520,7 @@ REALCONS_PIDP11BR_PDP11= $(REALCONS_PDP11)
 ifeq (,$(wildcard /usr/include/gpiolib.h))
 REALCONS_PIDP11BR_OPT+= -DPIDP11_NO_PANEL
 else
-REALCONS_PIDP11BR+= $(BLINKENLIGHT_API_DIR)server/server11.c $(BLINKENLIGHT_API_DIR)server/server_common.c $(BLINKENLIGHT_API_DIR)server/gpiopattern.c $(BLINKENLIGHT_API_DIR)server/gpio_sel.c $(BLINKENLIGHT_API_DIR)server/gpio_enc.c $(BLINKENLIGHT_API_DIR)server/print.c
+REALCONS_PIDP11BR+= $(BLINKENLIGHT_API_DIR)server/server11.c $(BLINKENLIGHT_API_DIR)server/server_common.c $(BLINKENLIGHT_API_DIR)server/gpiopattern.c $(BLINKENLIGHT_API_DIR)server/gpio_sel.c $(BLINKENLIGHT_API_DIR)server/print.c
 REALCONS_PIDP11BR_OPT+= -lgpiolib
 endif
 
