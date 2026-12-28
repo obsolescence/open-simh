@@ -190,7 +190,7 @@ ifneq (,$(findstring pdp8,${MAKECMDGOALS}))
   VIDEO_USEFUL = true
 endif
 # REALCONS builds could use video and network support
-ifneq (,$(findstring realcons,${MAKECMDGOALS}))
+ifneq (,$(findstring realcons,${MAKECMDGOALS})$(findstring pidp11br,${MAKECMDGOALS}))
   BUILD_MULTIPLE = s
   BUILD_MULTIPLE_VERB = are
   VIDEO_USEFUL = true
@@ -1459,8 +1459,8 @@ endif
 LDFLAGS := ${OS_LDFLAGS} ${NETWORK_LDFLAGS} ${LDFLAGS_O}
 
 ### REALCONS support
-BLINKENLIGHT_COMMON_DIR=BlinkenBone/common/
-BLINKENLIGHT_API_DIR=BlinkenBone/blinkenlight_api/
+BLINKENLIGHT_COMMON_DIR=REALCONS/panel/
+BLINKENLIGHT_API_DIR=REALCONS/panel/
 REALCONS_DIR=REALCONS/
 # generic sources
 REALCONS= \
@@ -2495,6 +2495,15 @@ endif
 pdp11_realcons : ${BIN}pdp11_realcons${EXE}
 
 ${BIN}pdp11_realcons${EXE} : ${PDP11} ${SIM} ${BUILD_ROMS} ${REALCONS} ${REALCONS_PDP11}
+	${MKDIRBIN}
+	${CC} ${PDP11} ${SIM} ${REALCONS} ${REALCONS_PDP11} ${PDP11_OPT} ${REALCONS_OPT} ${CC_OUTSPEC} ${LDFLAGS}
+ifneq (,$(call find_test,${PDP11D},pdp11))
+	$@ $(call find_test,${PDP11D},pdp11) ${TEST_ARG}
+endif
+
+pidp11br : ${BIN}pidp11br${EXE}
+
+${BIN}pidp11br${EXE} : ${PDP11} ${SIM} ${BUILD_ROMS} ${REALCONS} ${REALCONS_PDP11}
 	${MKDIRBIN}
 	${CC} ${PDP11} ${SIM} ${REALCONS} ${REALCONS_PDP11} ${PDP11_OPT} ${REALCONS_OPT} ${CC_OUTSPEC} ${LDFLAGS}
 ifneq (,$(call find_test,${PDP11D},pdp11))
