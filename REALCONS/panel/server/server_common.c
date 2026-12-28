@@ -77,6 +77,7 @@ const char *program_name = NULL;// argv[0]
 char *program_options = NULL;   // argv[1..argc]
 int test_mode = 0;              // test mode: diagprint and exit
 int run_in_background = 0;      // run in background, print to syslog
+blinkenlight_panel_list_t *blinkenlight_panel_list = NULL; // the panel registered by register_controls()
 
 /*
  * Override for get control value for an individual control
