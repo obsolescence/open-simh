@@ -262,7 +262,7 @@ static void
 gpio_mux_thread_start()
 {
     int res;
-    res = pthread_create(&blink_thread, NULL, blink, &blink_thread_terminate);
+    res = pthread_create(&blink_thread, NULL, blink, (void *)&blink_thread_terminate);
     if (res) {
         print(LOG_ERR, "Error creating gpio_mux thread, return code %d\n", res);
         exit(EXIT_FAILURE);
@@ -277,7 +277,7 @@ gpiopattern_start_thread()
     gpiopattern_blinkenlight_panel = NULL; // wait for first API transmission to start
 
     res = pthread_create(&gpiopattern_thread, NULL, gpiopattern_update_leds,
-            &gpiopattern_thread_terminate);
+            (void *)&gpiopattern_thread_terminate);
     if (res) {
         print(LOG_ERR, "Error creating gpiopattern thread, return code %d\n", res);
         exit(EXIT_FAILURE);

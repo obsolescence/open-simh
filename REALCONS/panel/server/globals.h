@@ -30,6 +30,13 @@
 
 #include "blinkenlight_panels.h"
 
+/* _Atomic fallback for C99 builds (SIMH uses -std=gnu99) */
+#if (__STDC_VERSION__ >= 201112L) && !defined(__STDC_NO_ATOMIC__)
+#include <stdatomic.h>
+#else
+#define _Atomic volatile
+#endif
+
 /*
  * This defines the panel-specific data and behaviors.
  */
