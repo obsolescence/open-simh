@@ -59,6 +59,9 @@
 #include "sim_defs.h"
 #include "realcons.h"
 #include "realcons_console_pdp11_70.h"
+#ifdef PIDP11BR
+#include "bootmgr.h"
+#endif
 
 // indexes of used general timers
 #define TIMER_TEST  0
@@ -778,6 +781,11 @@ t_stat realcons_console_pdp11_70_service(realcons_console_logic_pdp11_70_t *_thi
              */
             sprintf(_this->realcons->simh_cmd_buffer, "exit %d\n",
                 _this->switch_HALT->value != 0);
+#ifdef PIDP11BR
+            /* exit status 0 (HALT up) means reboot; nonzero (HALT down) means stop */
+            if (_this->switch_HALT->value == 0)
+                pidp11_bootmgr_request_reboot();
+#endif
         }
         // do nothing, if power is off. else cpusignal_console_halt may be deactivate by HALT switch
         return SCPE_OK;

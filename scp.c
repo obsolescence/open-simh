@@ -251,6 +251,9 @@
 #endif
 #ifdef USE_REALCONS
 #include "realcons.h"   /* REAL-CONSOLE */
+#ifdef PIDP11BR
+#include "bootmgr.h"
+#endif
 #include <pthread.h>
 #endif
 
@@ -2791,6 +2794,11 @@ t_bool register_check = FALSE;
 t_stat stat = SCPE_OK;
 CTAB *docmdp = NULL;
 
+#ifdef PIDP11BR
+if (pidp11_bootmgr_parse(&argc, argv) != 0)
+    return EXIT_FAILURE;
+#endif
+
 /* Make sure that argv has at least 10 elements and that it ends in a NULL pointer */
 targv = (char **)calloc (1+MAX(10, argc), sizeof(*targv));
 for (i=0; i<argc; i++)
@@ -2847,6 +2855,9 @@ for (i = 1; i < argc; i++) {                            /* loop thru args */
         lookswitch = FALSE;                             /* no more switches */
         }
     }                                                   /* end for */
+#ifdef PIDP11BR
+pidp11_bootmgr_auto_bootini(cbuf, sizeof(cbuf));
+#endif
 if (*argv[0]) {                                         /* sim name arg? */
     char *np;                                           /* "path.ini" */
 
@@ -3050,6 +3061,9 @@ AIO_CLEANUP;                                            /* Asynch I/O */
 sim_cleanup_sock ();                                    /* cleanup sockets */
 fclose (stdnul);                                        /* close bit bucket file handle */
 free (targv);                                           /* release any argv copy that was made */
+#ifdef PIDP11BR
+pidp11_bootmgr_after_exit(sim_exit_status);
+#endif
 return sim_exit_status;
 }
 
