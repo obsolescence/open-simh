@@ -1500,6 +1500,30 @@ REALCONS_OPT=-DUSE_REALCONS \
 	-I/usr/include/tirpc \
 	-ltirpc
 
+### pidp11br (monolith) support: in-process panel, no RPC
+REALCONS_PIDP11BR_OPT=-DUSE_REALCONS -DBLINKENLIGHT_SERVER \
+	-IREALCONS \
+	-I$(BLINKENLIGHT_COMMON_DIR) \
+	-I$(BLINKENLIGHT_API_DIR) \
+	-I$(BLINKENLIGHT_API_DIR)rpcgen_linux \
+	-I$(BLINKENLIGHT_API_DIR)server \
+	-I/usr/include/tirpc
+REALCONS_PIDP11BR= \
+	$(REALCONS_DIR)realcons.c \
+	$(REALCONS_DIR)realcons_simh.c \
+	$(BLINKENLIGHT_API_DIR)local_panel.c \
+	$(BLINKENLIGHT_API_DIR)blinkenlight_panels.c \
+	$(BLINKENLIGHT_API_DIR)historybuffer.c \
+	$(BLINKENLIGHT_COMMON_DIR)bitcalc.c
+REALCONS_PIDP11BR_PDP11= $(REALCONS_PDP11)
+
+ifeq (,$(wildcard /usr/include/gpiolib.h))
+REALCONS_PIDP11BR_OPT+= -DPIDP11_NO_PANEL
+else
+REALCONS_PIDP11BR+= $(BLINKENLIGHT_API_DIR)server/server11.c $(BLINKENLIGHT_API_DIR)server/server_common.c $(BLINKENLIGHT_API_DIR)server/gpiopattern.c $(BLINKENLIGHT_API_DIR)server/gpio_sel.c $(BLINKENLIGHT_API_DIR)server/gpio_enc.c $(BLINKENLIGHT_API_DIR)server/print.c
+REALCONS_PIDP11BR_OPT+= -lgpiolib
+endif
+
 ### PIPANEL support
 PIDP10_OPT = -DPIDP10=1 -lgpiolib
 PIDP11_OPT = -DUSE_PIPANEL -lgpiolib
@@ -2503,9 +2527,9 @@ endif
 
 pidp11br : ${BIN}pidp11br${EXE}
 
-${BIN}pidp11br${EXE} : ${PDP11} ${SIM} ${BUILD_ROMS} ${REALCONS} ${REALCONS_PDP11}
+${BIN}pidp11br${EXE} : ${PDP11} ${SIM} ${BUILD_ROMS} ${REALCONS_PIDP11BR} ${REALCONS_PIDP11BR_PDP11}
 	${MKDIRBIN}
-	${CC} ${PDP11} ${SIM} ${REALCONS} ${REALCONS_PDP11} ${PDP11_OPT} ${REALCONS_OPT} ${CC_OUTSPEC} ${LDFLAGS}
+	${CC} ${PDP11} ${SIM} ${REALCONS_PIDP11BR} ${REALCONS_PIDP11BR_PDP11} ${PDP11_OPT} ${REALCONS_PIDP11BR_OPT} ${CC_OUTSPEC} ${LDFLAGS}
 ifneq (,$(call find_test,${PDP11D},pdp11))
 	$@ $(call find_test,${PDP11D},pdp11) ${TEST_ARG}
 endif

@@ -49,7 +49,7 @@
  - PiDP11 controls are fix wired in (defined in panel_controls[]), no config file
  */
 
-#define _GNU_SOURCE     // for asprintf
+/* _GNU_SOURCE is supplied by the SIMH makefile */
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -61,14 +61,9 @@
 #include <assert.h>
 
 #include "blinkenlight_panels.h"
-#include "blinkenlight_api_server_procs.h"
 
-///// for Blinkenlight API server
+///// Blinkenlight API constants (RPC_PARAM_*); no RPC calls in the monolith
 #include "rpc_blinkenlight_api.h"
-#include <rpc/pmap_clnt.h> 
-#ifndef SIG_PF
-#define SIG_PF void(*)(int)
-#endif
 
 #include "print.h"
 
